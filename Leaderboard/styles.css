@@ -1,0 +1,698 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+    min-height: 100vh;
+    padding: 10px;
+    position: relative;
+    margin: 0;
+}
+
+/* Dashboard specific body styling */
+body.dashboard {
+    height: 100vh;
+    overflow: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(0, 150, 255, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(0, 200, 255, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(100, 220, 255, 0.2) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    background: rgba(15, 15, 35, 0.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 180, 255, 0.3);
+    border-radius: 20px;
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+/* Dashboard specific container styling */
+body.dashboard .container {
+    height: calc(100vh - 20px);
+    display: flex;
+    flex-direction: column;
+}
+
+h1 {
+    background: linear-gradient(45deg, #00d4ff, #0099ff, #66ccff);
+    background-size: 200% 200%;
+    animation: gradientShift 3s ease infinite;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: center;
+    padding: 20px;
+    margin: 0;
+    font-size: 2.5em;
+    font-weight: bold;
+    text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+    position: relative;
+    flex-shrink: 0;
+}
+
+h1::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+    box-shadow: 0 0 10px #00d4ff;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.admin-panel {
+    padding: 20px 30px;
+    background: rgba(20, 20, 40, 0.6);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 180, 255, 0.2);
+    position: relative;
+}
+
+.admin-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+}
+
+.admin-panel h2 {
+    color: #00d4ff;
+    margin-bottom: 25px;
+    font-size: 1.6em;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+.award-form {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+select, input, button {
+    padding: 15px 20px;
+    border: 1px solid rgba(0, 180, 255, 0.4);
+    border-radius: 12px;
+    font-size: 16px;
+    font-family: 'Courier New', monospace;
+    background: rgba(15, 15, 35, 0.8);
+    color: #ffffff;
+    transition: all 0.3s ease;
+}
+
+select:focus, input:focus {
+    outline: none;
+    border-color: #00d4ff;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+}
+
+select {
+    flex: 1;
+    min-width: 200px;
+}
+
+input {
+    flex: 1;
+    min-width: 150px;
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+button {
+    background: linear-gradient(45deg, #00d4ff, #0088ff);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
+}
+
+.reset-btn {
+    background: linear-gradient(45deg, #0066ff, #004499);
+}
+
+.reset-btn:hover {
+    box-shadow: 0 5px 15px rgba(0, 102, 255, 0.4);
+}
+
+.admin-controls {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.edit-indicator {
+    text-align: center;
+    color: #66ccff;
+    font-size: 1.1em;
+    margin-bottom: 20px;
+    padding: 10px;
+    background: rgba(102, 204, 255, 0.1);
+    border: 1px solid rgba(102, 204, 255, 0.3);
+    border-radius: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+.leaderboard {
+    padding: 20px;
+}
+
+/* Dashboard specific leaderboard styling */
+body.dashboard .leaderboard {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.leaderboard h2 {
+    color: #66ccff;
+    margin-bottom: 15px;
+    font-size: 1.6em;
+    text-align: center;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px rgba(102, 204, 255, 0.5);
+    flex-shrink: 0;
+}
+
+.team-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    transition: all 0.4s ease;
+    position: relative;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 180, 255, 0.2);
+    overflow: hidden;
+}
+
+/* Dashboard specific compact styling */
+.dashboard .team-item {
+    padding: 8px 15px;
+    margin-bottom: 5px;
+}
+
+.team-list {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+body.dashboard .team-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 5px;
+    max-height: calc(100vh - 180px);
+}
+
+.team-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+    transition: left 0.6s;
+}
+
+.team-item:hover::before {
+    left: 100%;
+}
+
+.team-item:hover {
+    transform: translateX(8px) scale(1.02);
+    border-color: rgba(0, 212, 255, 0.5);
+    box-shadow: 0 8px 25px rgba(0, 212, 255, 0.2);
+}
+
+.team-rank {
+    font-size: 1.8em;
+    font-weight: bold;
+    width: 60px;
+    text-align: center;
+    color: #00d4ff;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+/* Dashboard specific rank styling */
+.dashboard .team-rank {
+    font-size: 1.4em;
+    width: 50px;
+}
+
+.team-name {
+    flex: 1;
+    font-size: 1.4em;
+    font-weight: bold;
+    margin-left: 25px;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Dashboard specific name styling */
+.dashboard .team-name {
+    font-size: 1.1em;
+    margin-left: 15px;
+}
+
+.team-name.editable {
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.team-name.editable:hover {
+    color: #66ccff;
+    text-shadow: 0 0 10px rgba(102, 204, 255, 0.5);
+    transform: scale(1.05);
+}
+
+.team-name.editable::after {
+    content: '✏️';
+    position: absolute;
+    right: -30px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.8em;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.team-name.editable:hover::after {
+    opacity: 1;
+}
+
+.team-score {
+    font-size: 1.6em;
+    font-weight: bold;
+    padding: 12px 25px;
+    border-radius: 30px;
+    min-width: 100px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Dashboard specific score styling */
+.dashboard .team-score {
+    font-size: 1.3em;
+    padding: 8px 20px;
+    min-width: 80px;
+}
+
+.team-score::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: inherit;
+    filter: blur(10px);
+    z-index: -1;
+}
+
+/* Web3 Ranking colors */
+.rank-1 { 
+    background: linear-gradient(45deg, #ffd700, #ffaa00);
+    color: #000;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+    animation: goldGlow 2s ease-in-out infinite alternate;
+}
+
+.rank-2 { 
+    background: linear-gradient(45deg, #c0c0c0, #ffffff);
+    color: #000;
+    box-shadow: 0 0 15px rgba(192, 192, 192, 0.5);
+}
+
+.rank-3 { 
+    background: linear-gradient(45deg, #cd7f32, #ff8c42);
+    color: #fff;
+    box-shadow: 0 0 15px rgba(205, 127, 50, 0.5);
+}
+
+.rank-other { 
+    background: linear-gradient(45deg, rgba(0, 150, 255, 0.8), rgba(0, 120, 255, 0.6));
+    color: #fff;
+    border: 1px solid rgba(0, 150, 255, 0.4);
+}
+
+@keyframes goldGlow {
+    0% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.6); }
+    100% { box-shadow: 0 0 30px rgba(255, 215, 0, 0.9), 0 0 40px rgba(255, 215, 0, 0.4); }
+}
+
+@media (max-width: 600px) {
+    .award-form {
+        flex-direction: column;
+    }
+    
+    select, input {
+        min-width: 100%;
+    }
+    
+    .team-item {
+        padding: 15px;
+    }
+    
+    .team-name {
+        font-size: 1.1em;
+    }
+}
+/*
+ Notification styles */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: slideIn 0.3s ease-out;
+}
+
+.notification.success {
+    background: linear-gradient(45deg, rgba(0, 255, 136, 0.9), rgba(0, 200, 100, 0.9));
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+}
+
+.notification.error {
+    background: linear-gradient(45deg, rgba(255, 0, 128, 0.9), rgba(200, 0, 100, 0.9));
+    box-shadow: 0 0 20px rgba(255, 0, 128, 0.4);
+}
+
+.notification.info {
+    background: linear-gradient(45deg, rgba(0, 212, 255, 0.9), rgba(0, 150, 200, 0.9));
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Team item entrance animation */
+.team-item {
+    opacity: 0;
+    transform: translateX(-20px);
+}
+
+/* Responsive design improvements */
+@media (max-width: 600px) {
+    .award-form {
+        flex-direction: column;
+    }
+    
+    select, input {
+        min-width: 100%;
+    }
+    
+    .team-item {
+        padding: 15px 20px;
+    }
+    
+    .team-name {
+        font-size: 1.1em;
+        margin-left: 15px;
+    }
+    
+    .team-rank {
+        font-size: 1.4em;
+        width: 50px;
+    }
+    
+    .team-score {
+        font-size: 1.3em;
+        padding: 10px 20px;
+        min-width: 80px;
+    }
+    
+    h1 {
+        font-size: 2.2em;
+        padding: 30px 20px;
+    }
+    
+    .notification {
+        right: 10px;
+        left: 10px;
+        top: 10px;
+    }
+}/
+* Navigation Panel */
+.nav-panel {
+    padding: 10px 20px;
+    background: rgba(20, 20, 40, 0.4);
+    border-bottom: 1px solid rgba(0, 180, 255, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.nav-btn, .refresh-btn {
+    padding: 10px 20px;
+    background: linear-gradient(45deg, #00d4ff, #0088ff);
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover, .refresh-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
+}
+
+.admin-link {
+    background: linear-gradient(45deg, #0066ff, #004499);
+}
+
+/* Team Management */
+.team-management-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.team-management-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: rgba(15, 15, 35, 0.6);
+    border: 1px solid rgba(0, 180, 255, 0.2);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.team-management-item:hover {
+    border-color: rgba(0, 212, 255, 0.5);
+    box-shadow: 0 5px 15px rgba(0, 212, 255, 0.1);
+}
+
+.team-info {
+    display: flex;
+    gap: 15px;
+    flex: 1;
+}
+
+.team-name-input, .team-score-input {
+    padding: 10px 15px;
+    border: 1px solid rgba(0, 180, 255, 0.4);
+    border-radius: 8px;
+    background: rgba(15, 15, 35, 0.8);
+    color: #ffffff;
+    font-family: 'Courier New', monospace;
+    font-size: 16px;
+}
+
+.team-name-input {
+    flex: 2;
+    min-width: 150px;
+}
+
+.team-score-input {
+    flex: 1;
+    min-width: 80px;
+    text-align: center;
+}
+
+.team-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.quick-btn {
+    padding: 8px 12px;
+    background: linear-gradient(45deg, #00d4ff, #0088ff);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 40px;
+}
+
+.quick-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(0, 212, 255, 0.3);
+}
+
+.quick-btn.subtract {
+    background: linear-gradient(45deg, #0066ff, #004499);
+}
+
+.export-btn, .import-btn {
+    background: linear-gradient(45deg, #0099ff, #0066cc);
+}
+
+.export-btn:hover, .import-btn:hover {
+    box-shadow: 0 5px 15px rgba(0, 153, 255, 0.4);
+}
+
+/* Dashboard specific styles */
+.dashboard .team-rank {
+    font-size: 1.6em;
+    min-width: 80px;
+}
+
+.last-updated {
+    text-align: center;
+    margin-top: 30px;
+    padding: 15px;
+    background: rgba(0, 180, 255, 0.1);
+    border: 1px solid rgba(0, 180, 255, 0.2);
+    border-radius: 8px;
+    color: #66ccff;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+}
+
+.no-data {
+    text-align: center;
+    padding: 40px;
+    color: #66ccff;
+    font-size: 1.2em;
+    font-style: italic;
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+    .team-management-item {
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch;
+    }
+    
+    .team-info {
+        flex-direction: column;
+    }
+    
+    .team-actions {
+        justify-content: center;
+    }
+    
+    .nav-panel {
+        flex-direction: column;
+        text-align: center;
+    }
+}
